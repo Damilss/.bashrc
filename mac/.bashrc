@@ -59,3 +59,8 @@ export PATH="$ARM_GCC/bin:$PATH"
 # Raspberry Pi Pico SDK (pi-net-rescue firmware), pinned to 2.3.1 by
 # pi-net-rescue/scripts/install-firmware-tooling.sh
 export PICO_SDK_PATH="$HOME/pico/pico-sdk"
+
+# Programmable Bash completion
+if [[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]]; then
+    source "$(brew --prefix)/etc/profile.d/bash_completion.sh"
+fi
