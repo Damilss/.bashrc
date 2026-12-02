@@ -1,14 +1,21 @@
 # User executables
 export PATH="$HOME/.local/bin:$PATH"
 
+# Privacy: opt out of telemetry
+export DO_NOT_TRACK=1               # generic opt-out that some CLIs honor
+export HOMEBREW_NO_ANALYTICS=1      # Homebrew
+export DISABLE_TELEMETRY=1          # Claude Code
+export DISABLE_ERROR_REPORTING=1    # Claude Code
+
 # Run Claude using the paid Anthropic service (PRESET MODEL, to change, remove flag)
-claude-paid() {
+# ( ) runs it in a subshell, so the unsets don't leak into your shell
+claude-paid() (
     unset ANTHROPIC_API_KEY
     unset ANTHROPIC_BASE_URL
     unset ANTHROPIC_AUTH_TOKEN
 
     claude "$@"
-}
+)
 
 # Run Claude using local Ollama
 claude-local() {
@@ -61,6 +68,8 @@ export PATH="$ARM_GCC/bin:$PATH"
 export PICO_SDK_PATH="$HOME/pico/pico-sdk"
 
 # Programmable Bash completion
-if [[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]]; then
-    source "$(brew --prefix)/etc/profile.d/bash_completion.sh"
+BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+if [[ -r "$BREW_PREFIX/etc/profile.d/bash_completion.sh" ]]; then
+    source "$BREW_PREFIX/etc/profile.d/bash_completion.sh"
 fi
+unset BREW_PREFIX

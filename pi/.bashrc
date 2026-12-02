@@ -112,20 +112,26 @@ if ! shopt -oq posix; then
   fi
 fi
 
- #### MY BASHRC START #### 
- EDITOR=vim
+#### MY BASHRC START ####
+export EDITOR=vim
 
 # User executables
 export PATH="$HOME/.local/bin:$PATH"
 
+# Privacy: opt out of telemetry
+export DO_NOT_TRACK=1               # generic opt-out that some CLIs honor
+export DISABLE_TELEMETRY=1          # Claude Code
+export DISABLE_ERROR_REPORTING=1    # Claude Code
+
 # Run Claude using the paid Anthropic service
-claude-paid() {
+# ( ) runs it in a subshell, so the unsets don't leak into your shell
+claude-paid() (
     unset ANTHROPIC_API_KEY
     unset ANTHROPIC_BASE_URL
     unset ANTHROPIC_AUTH_TOKEN
 
     claude "$@"
-}
+)
 
 # Run Claude using local Ollama
 claude-local() {
@@ -149,7 +155,7 @@ tailscalepi() {
 PS1='\[\e[35m\]\u@\h\[\e[0m\] \[\e[32m\]\w\[\e[0m\] \$ '
 
 # pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"   # Linux location (~/Library is macOS-only)
 
 case ":$PATH:" in
     *":$PNPM_HOME:"*) ;;
@@ -166,7 +172,8 @@ fi
 
 # gcc_arm_embedded stuff for formula FSAE. The car uses arm none eabi so
 # that's the set arm_gcc
-export ARM_GCC="/usr/bin/arm-none-eabi-g++"
+# Toolchain root, same meaning as on the Mac: binaries live in $ARM_GCC/bin
+export ARM_GCC="/usr"
 
 # quick conversion for NOOP resolution for macbook
 quickres(){
